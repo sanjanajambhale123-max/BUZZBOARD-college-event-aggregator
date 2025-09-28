@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUZZBOARD - Your College Event Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- App Container -->
+    <div id="appContainer">
+    
+        <!-- Welcome View -->
+        <main id="welcomeView" class="min-h-screen flex items-center justify-center auth-bg p-4">
+            <div class="max-w-md w-full text-center bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-xl">
+                <div class="flex items-center justify-center space-x-3 mb-6">
+                    <svg class="w-12 h-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-2.236 9.168-5.5M17 18a3 3 0 100-6h-1.832a4.001 4.001 0 01-3.728-5.683"></path></svg>
+                    <h1 class="text-5xl font-extrabold text-gray-800">BUZZBOARD</h1>
+                </div>
+                <p class="text-gray-600 text-lg mb-8">Your one-stop destination for all college happenings.</p>
+                <div class="space-y-4">
+                    <button id="showLoginBtn" class="w-full bg-indigo-600 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-indigo-700 transition-transform transform hover:scale-105">Login</button>
+                    <button id="showSignupBtn" class="w-full bg-white text-indigo-600 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-gray-100 transition-transform transform hover:scale-105 border border-indigo-200">Sign Up</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Main App Content (hidden initially) -->
+        <div id="mainApp" class="hidden h-screen flex flex-col">
+            <!-- Header -->
+            <header class="bg-white shadow-sm shrink-0 z-30">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center py-4">
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-2.236 9.168-5.5M17 18a3 3 0 100-6h-1.832a4.001 4.001 0 01-3.728-5.683"></path></svg>
+                            <h1 class="text-2xl font-bold text-gray-800">BUZZBOARD</h1>
+                        </div>
+                        <div id="userActions" class="flex items-center space-x-2 sm:space-x-4">
+                            <!-- User specific controls will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Student View -->
+            <main id="studentView" class="flex-grow overflow-y-auto">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-gray-900 sm:text-5xl">Don't Miss Out!</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">Your central hub for all college events, workshops, fests, and opportunities.</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-md mb-8 sticky top-0 z-20">
+                    <div class="space-y-4">
+                         <div>
+                            <label for="search" class="sr-only">Search Events</label>
+                            <div class="relative">
+                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i data-lucide="search" class="h-5 w-5 text-gray-400"></i>
+                                </div>
+                                <input type="text" id="search" placeholder="Search by name, department..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 overflow-x-auto pb-2">
+                             <span class="text-sm font-medium text-gray-500 pr-2 whitespace-nowrap">Filter by:</span>
+                             <div id="filter-buttons" class="flex items-center space-x-2">
+                                <button data-filter="all" class="filter-btn bg-indigo-600 text-white font-semibold py-1 px-4 rounded-full text-sm whitespace-nowrap transition-colors">All</button>
+                                <button data-filter="Fest" class="filter-btn bg-gray-200 text-gray-700 font-semibold py-1 px-4 rounded-full text-sm whitespace-nowrap transition-colors hover:bg-gray-300">Fests</button>
+                                <button data-filter="Workshop" class="filter-btn bg-gray-200 text-gray-700 font-semibold py-1 px-4 rounded-full text-sm whitespace-nowrap transition-colors hover:bg-gray-300">Workshops</button>
+                                <button data-filter="Internship" class="filter-btn bg-gray-200 text-gray-700 font-semibold py-1 px-4 rounded-full text-sm whitespace-nowrap transition-colors hover:bg-gray-300">Internships</button>
+                                <button data-filter="Competition" class="filter-btn bg-gray-200 text-gray-700 font-semibold py-1 px-4 rounded-full text-sm whitespace-nowrap transition-colors hover:bg-gray-300">Competitions</button>
+                                <button data-filter="Seminar" class="filter-btn bg-gray-200 text-gray-700 font-semibold py-1 px-4 rounded-full text-sm whitespace-nowrap transition-colors hover:bg-gray-300">Seminars</button>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="eventGrid" class="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"></div>
+                <div id="noResults" class="text-center py-16 hidden">
+                    <i data-lucide="calendar-x-2" class="mx-auto h-16 w-16 text-gray-400"></i>
+                    <h3 class="mt-2 text-xl font-semibold text-gray-900">No Events Found</h3>
+                    <p class="mt-1 text-gray-500">Try adjusting your search or filter.</p>
+                </div>
+                </div>
+            </main>
+
+            <!-- Admin View -->
+            <main id="adminView" class="flex-grow overflow-y-auto hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                 <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900">Admin Dashboard</h2>
+                        <p class="text-gray-500 mt-1">Manage events and analyze student engagement.</p>
+                    </div>
+                    <button id="createEventBtn" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm hover:bg-indigo-700 transition-colors flex items-center space-x-2">
+                        <i data-lucide="plus-circle" class="h-5 w-5"></i>
+                        <span>Create Event</span>
+                    </button>
+                </div>
+
+                <section class="mb-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Analytics Overview</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-4">
+                            <div class="bg-indigo-100 p-3 rounded-full"><i data-lucide="calendar-days" class="h-8 w-8 text-indigo-600"></i></div>
+                            <div>
+                                <p class="text-gray-500">Total Events Posted</p>
+                                <p id="totalEventsStat" class="text-3xl font-bold text-gray-900">0</p>
+                            </div>
+                        </div>
+                         <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-4">
+                            <div class="bg-green-100 p-3 rounded-full"><i data-lucide="users" class="h-8 w-8 text-green-600"></i></div>
+                            <div>
+                                <p class="text-gray-500">Total Registrations</p>
+                                <p id="totalRegistrationsStat" class="text-3xl font-bold text-gray-900">0</p>
+                            </div>
+                        </div>
+                         <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-4">
+                            <div class="bg-amber-100 p-3 rounded-full"><i data-lucide="trending-up" class="h-8 w-8 text-amber-600"></i></div>
+                            <div>
+                                <p class="text-gray-500">Engagement Rate</p>
+                                <p id="engagementRateStat" class="text-3xl font-bold text-gray-900">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">My Posted Events</h3>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Event</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Registrations</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminEventList" class="divide-y divide-gray-200">
+                                    <!-- Admin event rows will be dynamically inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                </div>
+            </main>
+
+            <!-- Profile View -->
+            <main id="profileView" class="flex-grow overflow-y-auto hidden">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="mb-8">
+                    <button id="backToEventsBtn" class="flex items-center space-x-2 text-indigo-600 font-semibold hover:text-indigo-800 transition-colors">
+                        <i data-lucide="arrow-left" class="h-5 w-5"></i>
+                        <span>Back to Events</span>
+                    </button>
+                </div>
+
+                <!-- Profile Header -->
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 mb-8">
+                    <img class="h-24 w-24 rounded-full object-cover" src="https://placehold.co/100x100/e0e7ff/6366f1?text=User" alt="User profile picture">
+                    <div class="flex-grow text-center sm:text-left">
+                        <h2 id="profileName" class="text-3xl font-bold text-gray-900">User Name</h2>
+                        <p id="profileEmail" class="text-gray-500">user.email@college.edu</p>
+                        <span id="profileRole" class="mt-2 inline-block bg-indigo-100 text-indigo-800 text-sm font-semibold px-3 py-1 rounded-full">Role</span>
+                    </div>
+                    <button id="showEditProfileModalBtn" class="flex-shrink-0 bg-white text-indigo-600 font-semibold py-2 px-4 rounded-lg shadow-sm hover:bg-gray-100 transition-colors border border-indigo-200 flex items-center space-x-2">
+                        <i data-lucide="edit-3" class="h-4 w-4"></i>
+                        <span>Edit Profile</span>
+                    </button>
+                </div>
+
+                <!-- Profile Details Section -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Profile Details</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-gray-700">
+                        <div><strong>Username:</strong> <span id="profileUsername"></span></div>
+                        <div><strong>Gender:</strong> <span id="profileGender"></span></div>
+                        <div><strong>Department:</strong> <span id="profileDepartment"></span></div>
+                        <div><strong>Location:</strong> <span id="profileLocation"></span></div>
+                        <div id="profileCourseWrapper" class="hidden"><strong>Course:</strong> <span id="profileCourse"></span></div>
+                    </div>
+                </div>
+
+                <!-- Registered Events -->
+                <section class="mb-8">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Registered Events</h3>
+                    <div id="registeredEventsList" class="space-y-4">
+                        <p class="text-gray-500">You haven't registered for any upcoming events.</p>
+                    </div>
+                </section>
+
+                <!-- Recently Viewed -->
+                <section>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Recently Viewed</h3>
+                    <div id="recentlyViewedList" class="space-y-4">
+                        <p class="text-gray-500">No recently viewed events.</p>
+                    </div>
+                </section>
+                </div>
+            </main>
+
+            <!-- Notifications View -->
+            <main id="notificationsView" class="flex-grow overflow-y-auto hidden">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                    <div class="mb-8">
+                        <button id="backToEventsFromNotifBtn" class="flex items-center space-x-2 text-indigo-600 font-semibold hover:text-indigo-800 transition-colors">
+                            <i data-lucide="arrow-left" class="h-5 w-5"></i>
+                            <span>Back to Events</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex-grow">
+                            <h2 class="text-3xl font-bold text-gray-900">Your Notifications</h2>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <button id="markAllReadBtn" class="text-sm text-indigo-600 font-semibold hover:underline">Mark all as read</button>
+                            <button id="showCreateNotificationBtn" class="hidden bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm hover:bg-indigo-700 transition-colors flex items-center space-x-2">
+                                <i data-lucide="plus-circle" class="h-5 w-5"></i>
+                                <span>Create Notification</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="notificationPageList" class="space-y-6">
+                        <!-- Full notifications list will be rendered here -->
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div class="modal bg-white rounded-lg shadow-xl max-w-sm w-full m-4">
+             <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-900">Login</h3>
+                    <button class="close-modal text-gray-400 hover:text-gray-600">
+                        <i data-lucide="x" class="h-6 w-6"></i>
+                    </button>
+                </div>
+                <form id="loginForm">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="loginEmail" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="loginEmail" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div>
+                            <label for="loginPassword" class="block text-sm font-medium text-gray-700">Password</label>
+                            <input type="password" id="loginPassword" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <p id="loginError" class="text-sm text-red-600 hidden">Invalid email or password.</p>
+                        <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm hover:bg-indigo-700">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Signup Modal -->
+    <div id="signupModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div class="modal bg-white rounded-lg shadow-xl max-w-sm w-full m-4">
+             <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-900">Create Account</h3>
+                    <button class="close-modal text-gray-400 hover:text-gray-600">
+                        <i data-lucide="x" class="h-6 w-6"></i>
+                    </button>
+                </div>
+                <form id="signupForm">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="signupEmail" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="signupEmail" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div>
+                            <label for="signupUsername" class="block text-sm font-medium text-gray-700">Username</label>
+                            <input type="text" id="signupUsername" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div>
+                            <label for="signupRole" class="block text-sm font-medium text-gray-700">Role</label>
+                            <select id="signupRole" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 bg-white focus:ring-indigo-500 focus:border-indigo-500" required>
+                                <option value="Student">Student</option>
+                                <option value="Dept Head">Dept Head</option>
+                                <option value="Faculty">Faculty</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="signupPassword" class="block text-sm font-medium text-gray-700">Password</label>
+                            <input type="password" id="signupPassword" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                            <input type="password" id="confirmPassword" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <p id="signupError" class="text-sm text-red-600 hidden"></p>
+                        <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm hover:bg-indigo-700">Sign Up</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Event Detail Modal -->
+    <div id="eventDetailModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div id="eventDetailModal" class="modal bg-white rounded-lg shadow-xl max-w-2xl w-full m-4 max-h-[90vh] overflow-y-auto"></div>
+    </div>
+
+    <!-- Complete Profile Modal (NEW) -->
+    <div id="completeProfileModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div class="modal bg-white rounded-lg shadow-xl max-w-2xl w-full m-4 max-h-[90vh] overflow-y-auto">
+             <div class="p-6">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Welcome to BUZZBOARD!</h3>
+                    <p class="text-gray-500 mt-1">Let's set up your profile to get you started.</p>
+                </div>
+                <form id="completeProfileForm" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="completeFullName" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="completeFullName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div>
+                            <label for="completeUsername" class="block text-sm font-medium text-gray-700">Username</label>
+                            <input type="text" id="completeUsername" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="completeGender" class="block text-sm font-medium text-gray-700">Gender</label>
+                            <select id="completeGender" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 bg-white focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="completeDepartment" class="block text-sm font-medium text-gray-700">Department Name</label>
+                            <input type="text" id="completeDepartment" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         <div id="completeCourseWrapper" class="hidden">
+                            <label for="completeCourse" class="block text-sm font-medium text-gray-700">Course</label>
+                            <input type="text" id="completeCourse" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="completeLocation" class="block text-sm font-medium text-gray-700">Location</label>
+                            <input type="text" id="completeLocation" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div class="flex justify-end pt-4">
+                        <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-3 px-4 rounded-md shadow-sm hover:bg-indigo-700 transition-colors">Save and Continue</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal (Repurposed with full form) -->
+    <div id="editProfileModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div class="modal bg-white rounded-lg shadow-xl max-w-2xl w-full m-4 max-h-[90vh] overflow-y-auto">
+             <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-900">Edit Your Profile</h3>
+                    <button class="close-modal text-gray-400 hover:text-gray-600">
+                        <i data-lucide="x" class="h-6 w-6"></i>
+                    </button>
+                </div>
+                <form id="editProfileForm" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="editFullName" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="editFullName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div>
+                            <label for="editUsername" class="block text-sm font-medium text-gray-700">Username</label>
+                            <input type="text" id="editUsername" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="editEmail" class="block text-sm font-medium text-gray-700">Email (cannot be changed)</label>
+                            <input type="email" id="editEmail" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 bg-gray-100 cursor-not-allowed" disabled>
+                        </div>
+                         <div>
+                            <label for="editRole" class="block text-sm font-medium text-gray-700">Role (cannot be changed)</label>
+                            <input type="text" id="editRole" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 bg-gray-100 cursor-not-allowed" disabled>
+                        </div>
+                    </div>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="editPassword" class="block text-sm font-medium text-gray-700">New Password (optional)</label>
+                            <input type="password" id="editPassword" placeholder="Leave blank to keep current" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="editConfirmPassword" class="block text-sm font-medium text-gray-700">Confirm New Password</label>
+                            <input type="password" id="editConfirmPassword" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="editGender" class="block text-sm font-medium text-gray-700">Gender</label>
+                            <select id="editGender" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 bg-white focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="editDepartment" class="block text-sm font-medium text-gray-700">Department Name</label>
+                            <input type="text" id="editDepartment" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         <div id="editCourseWrapper" class="hidden">
+                            <label for="editCourse" class="block text-sm font-medium text-gray-700">Course</label>
+                            <input type="text" id="editCourse" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="editLocation" class="block text-sm font-medium text-gray-700">Location</label>
+                            <input type="text" id="editLocation" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    
+                    <p id="editProfileError" class="text-sm text-red-600 hidden"></p>
+                    <div class="flex justify-end space-x-3 pt-4">
+                        <button type="button" class="close-modal bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-md hover:bg-gray-300 transition-colors">Cancel</button>
+                        <button type="submit" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm hover:bg-indigo-700 transition-colors">Save Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div class="modal bg-white rounded-lg shadow-xl max-w-lg w-full m-4">
+             <form id="settingsForm" class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Settings</h3>
+                    <button type="button" class="close-modal text-gray-400 hover:text-gray-600">
+                        <i data-lucide="x" class="h-6 w-6"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Notifications</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-medium text-gray-700">New Event Announcements</p>
+                                    <p class="text-sm text-gray-500">Get notified when a new event is posted.</p>
+                                </div>
+                                <label class="settings-toggle-label">
+                                    <input type="checkbox" id="setting-notif-new" class="settings-toggle-input">
+                                    <div class="settings-toggle-switch"></div>
+                                </label>
+                            </div>
+                             <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-medium text-gray-700">Registration Reminders</p>
+                                    <p class="text-sm text-gray-500">Reminders for events you registered for.</p>
+                                </div>
+                                <label class="settings-toggle-label">
+                                    <input type="checkbox" id="setting-notif-reminders" class="settings-toggle-input">
+                                    <div class="settings-toggle-switch"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Email Updates</h4>
+                         <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-medium text-gray-700">Weekly Newsletter</p>
+                                    <p class="text-sm text-gray-500">A summary of upcoming events every week.</p>
+                                </div>
+                                <label class="settings-toggle-label">
+                                    <input type="checkbox" id="setting-email-newsletter" class="settings-toggle-input">
+                                    <div class="settings-toggle-switch"></div>
+                                </label>
+                            </div>
+                             <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-medium text-gray-700">Event Recommendations</p>
+                                    <p class="text-sm text-gray-500">Personalized event suggestions.</p>
+                                </div>
+                                <label class="settings-toggle-label">
+                                    <input type="checkbox" id="setting-email-recommendations" class="settings-toggle-input">
+                                    <div class="settings-toggle-switch"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-8">
+                    <button type="button" class="close-modal bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-md hover:bg-gray-300 transition-colors">Cancel</button>
+                    <button type="submit" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm hover:bg-indigo-700 transition-colors">Save Settings</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Create/Edit Event Modal -->
+    <div id="eventFormModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div id="eventFormModal" class="modal bg-white rounded-lg shadow-xl max-w-2xl w-full m-4 max-h-[90vh] overflow-y-auto">
+             <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="eventFormTitle" class="text-2xl font-bold text-gray-900">Create a New Event</h3>
+                    <button class="close-modal text-gray-400 hover:text-gray-600">
+                        <i data-lucide="x" class="h-6 w-6"></i>
+                    </button>
+                </div>
+                <form id="eventForm">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="eventTitle" class="block text-sm font-medium text-gray-700">Event Title</label>
+                            <input type="text" id="eventTitle" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="eventDate" class="block text-sm font-medium text-gray-700">Date</label>
+                                <input type="date" id="eventDate" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                            </div>
+                            <div>
+                                <label for="eventTime" class="block text-sm font-medium text-gray-700">Time</label>
+                                <input type="time" id="eventTime" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="eventLocation" class="block text-sm font-medium text-gray-700">Location / Venue</label>
+                            <input type="text" id="eventLocation" placeholder="e.g., Main Auditorium" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div>
+                            <label for="eventDepartment" class="block text-sm font-medium text-gray-700">Organizing Department</label>
+                            <input type="text" id="eventDepartment" placeholder="e.g., Computer Science Dept." class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div>
+                           <label for="eventType" class="block text-sm font-medium text-gray-700">Category</label>
+                           <select id="eventType" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                                <option value="Fest">Fest</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Competition">Competition</option>
+                                <option value="Seminar">Seminar</option>
+                           </select>
+                        </div>
+                        <div>
+                            <label for="eventImage" class="block text-sm font-medium text-gray-700">Image URL</label>
+                            <input type="url" id="eventImage" placeholder="https://..." class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <label for="eventDescription" class="block text-sm font-medium text-gray-700">Description</label>
+                                <button type="button" id="generateDescriptionBtn" class="text-sm text-indigo-600 font-semibold hover:text-indigo-500 flex items-center space-x-1">
+                                    <span>✨ Generate with AI</span>
+                                    <div class="spinner hidden"></div>
+                                </button>
+                            </div>
+                            <textarea id="eventDescription" rows="4" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required></textarea>
+                        </div>
+                        <div class="flex justify-end space-x-3 pt-2">
+                            <button type="button" class="close-modal bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-md hover:bg-gray-300 transition-colors">Cancel</button>
+                            <button id="eventFormSubmitBtn" type="submit" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm hover:bg-indigo-700 transition-colors">Publish Event</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Create Notification Modal -->
+    <div id="createNotificationModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div id="createNotificationModal" class="modal bg-white rounded-lg shadow-xl max-w-xl w-full m-4">
+             <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-900">Create a New Notification</h3>
+                    <button class="close-modal text-gray-400 hover:text-gray-600">
+                        <i data-lucide="x" class="h-6 w-6"></i>
+                    </button>
+                </div>
+                <form id="createNotificationForm">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="notificationTitle" class="block text-sm font-medium text-gray-700">Title</label>
+                            <input type="text" id="notificationTitle" placeholder="e.g., Important Campus Update" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div>
+                            <label for="notificationMessage" class="block text-sm font-medium text-gray-700">Message</label>
+                            <textarea id="notificationMessage" rows="4" placeholder="Enter the details of your announcement..." class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500" required></textarea>
+                        </div>
+                        <div class="flex justify-end space-x-3 pt-2">
+                            <button type="button" class="close-modal bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-md hover:bg-gray-300 transition-colors">Cancel</button>
+                            <button type="submit" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm hover:bg-indigo-700 transition-colors">Post Notification</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteConfirmModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div id="deleteConfirmModal" class="modal bg-white rounded-lg shadow-xl max-w-sm w-full m-4">
+             <div class="p-6 text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100">
+                    <i data-lucide="alert-triangle" class="h-6 w-6 text-red-600"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mt-5">Delete Event</h3>
+                <p class="mt-2 text-sm text-gray-500">Are you sure you want to delete this event? This action cannot be undone.</p>
+                <div class="mt-6 flex justify-center space-x-4">
+                    <button id="cancelDeleteBtn" type="button" class="bg-white text-gray-700 font-semibold py-2 px-4 rounded-md border border-gray-300 hover:bg-gray-50">
+                        Cancel
+                    </button>
+                    <button id="confirmDeleteBtn" type="button" class="bg-red-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm hover:bg-red-700">
+                        Delete Event
+                    </button>
+                </div>
+             </div>
+        </div>
+    </div>
+
+    <!-- Registration Confirmation Modal -->
+    <div id="registerConfirmModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div id="registerConfirmModal" class="modal bg-white rounded-lg shadow-xl max-w-sm w-full m-4">
+             <div class="p-6 text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100">
+                    <i data-lucide="help-circle" class="h-6 w-6 text-indigo-600"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mt-5">Confirm Registration</h3>
+                <p id="registerConfirmText" class="mt-2 text-sm text-gray-500">Are you sure you want to register for this event?</p>
+                <div class="mt-6 flex justify-center space-x-4">
+                    <button id="cancelRegisterBtn" type="button" class="bg-white text-gray-700 font-semibold py-2 px-4 rounded-md border border-gray-300 hover:bg-gray-50">
+                        Cancel
+                    </button>
+                    <button id="confirmRegisterBtn" type="button" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm hover:bg-indigo-700">
+                        Yes, Register
+                    </button>
+                </div>
+             </div>
+        </div>
+    </div>
+
+    <!-- Registered Users Modal (NEW) -->
+    <div id="registeredUsersModalBackdrop" class="modal-backdrop justify-center items-center">
+        <div class="modal bg-white rounded-lg shadow-xl max-w-2xl w-full m-4 max-h-[90vh] flex flex-col">
+             <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 id="registeredUsersModalTitle" class="text-2xl font-bold text-gray-900">Registered Users</h3>
+                    <button class="close-modal text-gray-400 hover:text-gray-600">
+                        <i data-lucide="x" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="registeredUsersListContainer" class="p-6 overflow-y-auto">
+                <!-- User list will be injected here -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification bg-green-500 text-white text-sm font-bold py-3 px-6 rounded-full shadow-lg flex items-center space-x-2">
+        <i data-lucide="check-circle" class="h-5 w-5"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
+
